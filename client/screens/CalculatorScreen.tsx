@@ -1,8 +1,7 @@
-import React, { useState, useMemo, useRef } from "react";
+import React, { useState, useMemo } from "react";
 import {
   View,
   StyleSheet,
-  ScrollView,
   TextInput,
   Pressable,
   Platform,
@@ -15,6 +14,7 @@ import * as Sharing from "expo-sharing";
 
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
+import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
 import { Colors, Spacing, BorderRadius, Typography, Shadows } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { DonutChart } from "@/components/DonutChart";
@@ -49,7 +49,6 @@ interface AmortizationPoint {
 export default function CalculatorScreen() {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
-  const scrollViewRef = useRef<ScrollView>(null);
 
   const [inputs, setInputs] = useState<MortgageInputs>({
     homePrice: "350000",
@@ -214,8 +213,7 @@ export default function CalculatorScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <ScrollView
-        ref={scrollViewRef}
+      <KeyboardAwareScrollViewCompat
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
@@ -459,7 +457,7 @@ export default function CalculatorScreen() {
             </ThemedText>
           </View>
         </View>
-      </ScrollView>
+      </KeyboardAwareScrollViewCompat>
     </ThemedView>
   );
 }
